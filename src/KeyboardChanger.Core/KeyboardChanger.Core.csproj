@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>KeyboardChanger.Core</RootNamespace>
+    <AssemblyName>KeyboardChanger.Core</AssemblyName>
+    <Description>Keyboard-layout conversion, offline dictionaries, scoring and correction decisions for KeyboardChanger.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Authoritative Windows keyboard tables, downloaded from kbdlayout.info (see resources/keyboard-layouts/SOURCE.md). -->
+    <EmbeddedResource Include="..\..\resources\keyboard-layouts\kbdus.xml" LogicalName="KeyboardChanger.Core.Layouts.Data.kbdus.xml" />
+    <EmbeddedResource Include="..\..\resources\keyboard-layouts\kbdfar.xml" LogicalName="KeyboardChanger.Core.Layouts.Data.kbdfar.xml" />
+    <EmbeddedResource Include="..\..\resources\keyboard-layouts\kbdfa.xml" LogicalName="KeyboardChanger.Core.Layouts.Data.kbdfa.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Normalised, tiered word lists produced by tools/DictionaryBuilder (see resources/dictionaries/LICENSES.md). -->
+    <EmbeddedResource Include="..\..\resources\dictionaries\english.txt" LogicalName="KeyboardChanger.Core.Dictionaries.Data.english.txt" />
+    <EmbeddedResource Include="..\..\resources\dictionaries\persian.txt" LogicalName="KeyboardChanger.Core.Dictionaries.Data.persian.txt" />
+  </ItemGroup>
+
+</Project>

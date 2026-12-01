@@ -1,0 +1,67 @@
+<Window x:Class="KeyboardChanger.Desktop.Views.SuggestionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="KeyboardChanger suggestion"
+        Width="420"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStyle="SingleBorderWindow"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Topmost="True"
+        Background="White"
+        FontFamily="Segoe UI"
+        FontSize="13"
+        Foreground="{StaticResource InkBrush}">
+    <Border Padding="18">
+        <StackPanel>
+            <TextBlock Text="Wrong keyboard layout?" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Style="{StaticResource Hint}"
+                       Margin="0,4,0,14"
+                       Text="This looks like the other layout. Applying it replaces the word you just typed." />
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="84" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Typed" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,8" />
+                <TextBlock x:Name="TypedText"
+                           Grid.Column="1"
+                           FontSize="16"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,8" />
+
+                <TextBlock Text="Suggestion"
+                           Foreground="{StaticResource MutedBrush}"
+                           Grid.Row="1"
+                           VerticalAlignment="Center" />
+                <TextBlock x:Name="SuggestedText"
+                           Grid.Row="1"
+                           Grid.Column="1"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           TextWrapping="Wrap" />
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+                <Button Content="Ignore"
+                        Style="{StaticResource SecondaryButton}"
+                        Margin="0,0,8,0"
+                        Click="OnIgnoreClick" />
+                <Button Content="Apply"
+                        Style="{StaticResource PrimaryButton}"
+                        Click="OnApplyClick" />
+            </StackPanel>
+
+            <TextBlock Style="{StaticResource Hint}"
+                       Margin="0,10,0,0"
+                       Text="Ctrl+Alt+Z undoes the replacement." />
+        </StackPanel>
+    </Border>
+</Window>

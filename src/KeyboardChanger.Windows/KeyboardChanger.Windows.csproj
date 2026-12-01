@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>KeyboardChanger.Windows</RootNamespace>
+    <AssemblyName>KeyboardChanger.Windows</AssemblyName>
+    <Description>Windows input adapter: low-level keyboard hook, foreground/click boundaries and password-field probes.</Description>
+    <!-- UIA (System.Windows.Automation) ships with the Windows Desktop framework. -->
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KeyboardChanger.Core\KeyboardChanger.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>KeyboardChanger.Desktop</RootNamespace>
+    <AssemblyName>KeyboardChanger</AssemblyName>
+    <Description>KeyboardChanger desktop shell: tray icon, dashboard, suggestion window and settings.</Description>
+    <UseWPF>true</UseWPF>
+    <!-- The tray icon and its context menu are WinForms NotifyIcon; the windows are WPF. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Explicit usings keep WPF and WinForms types (Application, MessageBox) unambiguous. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <!-- Keep these in step with installer/KeyboardChanger.iss (#define MyAppVersion). -->
+  <PropertyGroup>
+    <Version>1.1.4</Version>
+    <AssemblyVersion>1.1.4.0</AssemblyVersion>
+    <FileVersion>1.1.4.0</FileVersion>
+    <Product>KeyboardChanger</Product>
+    <Company>KeyboardChanger contributors</Company>
+    <Copyright>Copyright © 2026 KeyboardChanger contributors</Copyright>
+    <ApplicationIcon>Assets\KeyboardChanger.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Same file as ApplicationIcon: one icon for the executable, the tray and the installer. -->
+    <EmbeddedResource Include="Assets\KeyboardChanger.ico"
+                      LogicalName="KeyboardChanger.Desktop.KeyboardChanger.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KeyboardChanger.Core\KeyboardChanger.Core.csproj" />
+    <ProjectReference Include="..\KeyboardChanger.Windows\KeyboardChanger.Windows.csproj" />
+  </ItemGroup>
+
+</Project>

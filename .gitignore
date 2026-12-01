@@ -1,0 +1,19 @@
+# .NET build and test output
+bin/
+obj/
+/artifacts/
+TestResults/
+*.binlog
+*.log
+
+# Local developer files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+/.freebuff/
+
+# Downloaded dictionary sources and partial downloads
+/resources/dictionaries/raw/
+*.part

@@ -1,0 +1,173 @@
+<Window x:Class="KeyboardChanger.Desktop.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="KeyboardChanger"
+        Width="760"
+        Height="680"
+        MinWidth="640"
+        MinHeight="520"
+        Background="{StaticResource CanvasBrush}"
+        FontFamily="Segoe UI"
+        FontSize="13"
+        Foreground="{StaticResource InkBrush}"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="KeyboardChanger" FontSize="22" FontWeight="SemiBold" />
+                <TextBlock x:Name="SubtitleText"
+                           Style="{StaticResource Hint}"
+                           Margin="0,2,0,0"
+                           Text="Watching for text typed with the wrong keyboard layout." />
+            </StackPanel>
+
+            <Border x:Name="StatusPill"
+                    Grid.Column="1"
+                    VerticalAlignment="Top"
+                    Background="#ECFDF5"
+                    CornerRadius="12"
+                    Padding="12,5">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="StatusDot" Text="&#x25CF;" FontSize="11" Foreground="#059669" VerticalAlignment="Center" />
+                    <TextBlock x:Name="StatusText" Margin="6,0,0,0" FontWeight="SemiBold" Text="Active" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" Margin="0,16,0,8" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border x:Name="WarningCard" Style="{StaticResource Card}" Background="#FEF3C7" BorderBrush="#FCD34D" Visibility="Collapsed">
+                    <TextBlock x:Name="WarningText" TextWrapping="Wrap" Foreground="#92400E" />
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Correction" Style="{StaticResource SectionHeader}" />
+
+                        <CheckBox x:Name="EnabledCheck"
+                                  Content="Correct wrong-layout typing automatically"
+                                  Checked="OnEnabledChanged"
+                                  Unchecked="OnEnabledChanged" />
+
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="Only corrections the engine is sure about are applied. Likely corrections are offered, and anything uncertain is left untouched. Ctrl+Alt+Z undoes the last replacement." />
+
+                        <CheckBox x:Name="SuggestionsCheck"
+                                  Content="Offer a suggestion for likely corrections"
+                                  Margin="0,12,0,0" />
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="The suggestion appears in the corner without taking focus away from the editor." />
+
+                        <CheckBox x:Name="SwitchLayoutCheck"
+                                  Content="Switch the keyboard layout after a correction"
+                                  Margin="0,12,0,0" />
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="Only the corrected window changes, so the rest of the sentence is typed in the right language. Undo restores the previous layout." />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Input" Style="{StaticResource SectionHeader}" />
+
+                        <TextBlock Text="Preferred Persian keyboard layout" Margin="0,0,0,6" />
+                        <ComboBox x:Name="LayoutCombo" Width="320" HorizontalAlignment="Left" />
+                        <TextBlock x:Name="LayoutHint"
+                                   Style="{StaticResource Hint}"
+                                   Text="Typing is checked against the active layout after each space." />
+
+                        <CheckBox x:Name="SecureCheck"
+                                  Content="Leave fields that cannot be identified untouched"
+                                  Margin="0,14,0,0" />
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="Password fields are always excluded, whatever this setting says." />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Activity" Style="{StaticResource SectionHeader}" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel>
+                                <TextBlock x:Name="CorrectionsText" FontSize="26" FontWeight="SemiBold" Text="0" />
+                                <TextBlock Text="Corrections applied" Style="{StaticResource Hint}" Margin="0" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1">
+                                <TextBlock x:Name="UndosText" FontSize="26" FontWeight="SemiBold" Text="0" />
+                                <TextBlock Text="Undone with Ctrl+Alt+Z" Style="{StaticResource Hint}" Margin="0" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Background="#F9FAFB"
+                                BorderBrush="{StaticResource LineBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="12"
+                                Margin="0,16,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Last correction" Style="{StaticResource Hint}" Margin="0,0,0,4" />
+                                <TextBlock x:Name="LastCorrectionText" FontSize="15" TextWrapping="Wrap" Text="Nothing corrected yet." />
+                                <TextBlock x:Name="LastCorrectionTime" Style="{StaticResource Hint}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Startup and storage" Style="{StaticResource SectionHeader}" />
+
+                        <CheckBox x:Name="AutoStartCheck"
+                                  Content="Start with Windows (current user)"
+                                  Checked="OnAutoStartChanged"
+                                  Unchecked="OnAutoStartChanged" />
+
+                        <TextBlock x:Name="SettingsPathText" Style="{StaticResource Hint}" />
+
+                        <Button Content="Open settings folder"
+                                Style="{StaticResource SecondaryButton}"
+                                HorizontalAlignment="Left"
+                                Margin="0,14,0,0"
+                                Click="OnOpenFolderClick" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2">
+            <TextBlock x:Name="SaveStatusText"
+                       VerticalAlignment="Center"
+                       Foreground="{StaticResource MutedBrush}"
+                       TextWrapping="Wrap"
+                       Margin="0,0,16,0" />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Hide to tray"
+                        Style="{StaticResource SecondaryButton}"
+                        Margin="0,0,8,0"
+                        Click="OnHideClick" />
+                <Button Content="Save settings"
+                        Style="{StaticResource PrimaryButton}"
+                        Click="OnSaveClick" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>KeyboardChanger.Tools.DictionaryBuilder</RootNamespace>
+    <AssemblyName>DictionaryBuilder</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\KeyboardChanger.Core\KeyboardChanger.Core.csproj" />
+  </ItemGroup>
+
+</Project>
